@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Husson Hub — Campus Intelligence Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <svg class="eagle-icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="29" stroke="#C8A951" stroke-width="2"/>
+          <text x="30" y="38" text-anchor="middle" font-size="28" fill="#C8A951" font-family="serif">🦅</text>
+        </svg>
+        <div>
+          <span class="logo-title">HUSSON HUB</span>
+          <span class="logo-sub">Campus Intelligence Dashboard</span>
+        </div>
+      </div>
+      <div class="header-clock">
+        <div id="liveClock" class="clock-time">--:--:--</div>
+        <div id="liveDate" class="clock-date">Loading...</div>
+      </div>
+    </div>
+    <div class="countdown-bar">
+      <span>&#9203; Days Until End of Semester:</span>
+      <span id="daysLeft" class="countdown-num">--</span>
+      <span>days left &mdash; Keep pushing, Eagles! &#x1F985;</span>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- ===== SECTION 1: HERO + SLIDESHOW ===== -->
+    <section class="hero-section">
+      <div class="hero-text">
+        <h1>Welcome to<br/><span class="gold">Husson University</span></h1>
+        <p class="hero-sub">Founded 1898 &middot; Bangor, Maine &middot; 125+ Years of Excellence</p>
+        <p class="hero-desc">
+          Husson prepares future leaders through innovative programs in business,
+          health, technology, communications, and more &mdash; serving students from
+          across the United States and the world.
+        </p>
+        <!-- VIDEO: Click-to-load YouTube (no iframe until clicked = zero console errors) -->
+        <div class="video-wrapper" id="videoWrapper">
+          <div class="video-thumb" id="videoThumb" onclick="loadVideo()">
+            <img
+              src="https://img.youtube.com/vi/dV4oMHXxMVk/hqdefault.jpg"
+              alt="Husson University Official Video"
+              class="video-thumb-img"
+            />
+            <div class="video-play-btn">
+              <svg viewBox="0 0 68 48" width="68" height="48">
+                <path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8 0 34 0 34 0S12.2 0 7.4 1.7C4.5 2.5 2.3 4.8 1.5 7.7 0 12.5 0 24 0 24s0 11.5 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.2 48 34 48 34 48s21.8 0 26.6-1.7c2.9-.8 5.1-3.1 5.9-6C68 35.5 68 24 68 24s0-11.5-1.5-16.3z" fill="#ff0000"/>
+                <path d="M45 24L27 14v20" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="video-thumb-label">&#9654; Watch Husson University Official Video</div>
+          </div>
+          <!-- iframe injected by JavaScript only when user clicks -->
+          <iframe
+            id="hussonVideoFrame"
+            width="100%"
+            height="220"
+            src=""
+            title="Husson University Official Video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            style="display:none; border-radius:10px;">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- IMAGE SLIDESHOW using real Gracie Theatre + Campus images -->
+      <div class="slideshow-container">
+        <div class="slide-label" id="slideLabel">The Gracie Theatre</div>
+        <div class="slideshow" id="slideshow">
+          <img id="slideshowImg" src="images/gracie_1.jpeg" alt="Husson Campus" class="slide-img" />
+          <div class="slide-overlay"></div>
+        </div>
+        <div class="slide-controls">
+          <button class="slide-btn" onclick="prevSlide()">&#8592;</button>
+          <div class="slide-dots" id="slideDots"></div>
+          <button class="slide-btn" onclick="nextSlide()">&#8594;</button>
+        </div>
+        <!-- Audio using uploaded afro_audio.mp3 -->
+        <div class="audio-block">
+          <span class="audio-label">&#127925; Campus Vibes</span>
+          <audio id="campusAudio" controls>
+            <source src="afro_audio.mp3" type="audio/mpeg" />
+            Your browser does not support audio.
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: PROGRAM EXPLORER ===== -->
+    <section class="section-card" id="programs-section">
+      <h2 class="section-title">&#127891; Program Explorer</h2>
+      <p class="section-desc">Select a college to explore Husson's degree programs.</p>
+      <div class="explorer-controls">
+        <!-- Dropdown (Chapter 6) -->
+        <select id="collegeDropdown" onchange="displayPrograms()">
+          <option value="">-- Select a College --</option>
+          <option value="business">College of Business</option>
+          <option value="health">College of Health &amp; Education</option>
+          <option value="science">School of Science &amp; Humanities</option>
+          <option value="communications">New England School of Communications</option>
+          <option value="law">School of Law</option>
+        </select>
+        <!-- Text input (Chapter 6) -->
+        <input type="text" id="programSearch" placeholder="Search a program..." oninput="filterPrograms()" />
+      </div>
+      <div id="programResults" class="program-grid"></div>
+      <div id="programCount" class="program-count"></div>
+    </section>
+
+    <!-- ===== SECTION 3: EAGLE ATHLETICS ===== -->
+    <section class="section-card" id="athletics-section">
+      <h2 class="section-title">&#x1F985; Eagle Athletics</h2>
+      <p class="section-desc">Choose a sport to learn about Husson's NCAA Division III teams.</p>
+      <!-- Radio Buttons (Chapter 6) -->
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="sport" value="baseball" onchange="displaySport()" /> Baseball</label>
+        <label class="radio-label"><input type="radio" name="sport" value="basketball" onchange="displaySport()" /> Basketball</label>
+        <label class="radio-label"><input type="radio" name="sport" value="soccer" onchange="displaySport()" /> Soccer</label>
+        <label class="radio-label"><input type="radio" name="sport" value="football" onchange="displaySport()" /> Football</label>
+        <label class="radio-label"><input type="radio" name="sport" value="swimming" onchange="displaySport()" /> Swimming</label>
+        <label class="radio-label"><input type="radio" name="sport" value="golf" onchange="displaySport()" /> Golf</label>
+      </div>
+      <div id="sportResult" class="sport-card hidden"></div>
+      <div class="stats-strip">
+        <div class="stat-box"><span class="stat-num">22</span><span class="stat-lbl">Varsity Sports</span></div>
+        <div class="stat-box"><span class="stat-num">153</span><span class="stat-lbl">Conference Championships</span></div>
+        <div class="stat-box"><span class="stat-num">NCAA</span><span class="stat-lbl">Division III</span></div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4: HUSSON FAST FACTS (Checkboxes) ===== -->
+    <section class="section-card" id="facts-section">
+      <h2 class="section-title">&#128203; Husson Fast Facts</h2>
+      <p class="section-desc">Select topics you want to explore about Husson University.</p>
+      <!-- Checkboxes (Chapter 6) -->
+      <div class="checkbox-group">
+        <label class="check-label"><input type="checkbox" value="history" onchange="showFacts()" /> &#128220; History</label>
+        <label class="check-label"><input type="checkbox" value="campus" onchange="showFacts()" /> &#127979; Campus</label>
+        <label class="check-label"><input type="checkbox" value="students" onchange="showFacts()" /> &#127891; Students</label>
+        <label class="check-label"><input type="checkbox" value="tech" onchange="showFacts()" /> &#128187; Technology</label>
+        <label class="check-label"><input type="checkbox" value="health" onchange="showFacts()" /> &#127973; Healthcare</label>
+      </div>
+      <div id="factsOutput" class="facts-output"></div>
+    </section>
+
+    <!-- ===== SECTION 5: TEXT ANALYZER (FileReader API + OOP + Regex) ===== -->
+    <section class="section-card" id="analyzer-section">
+      <h2 class="section-title">&#128202; Campus Text Analyzer</h2>
+      <p class="section-desc">
+        Load the included <strong>data.txt</strong> file to analyze Husson University content.
+        Uses the FileReader API, Regular Expressions, and Object-Oriented Programming.
+      </p>
+      <div class="analyzer-controls">
+        <input type="file" id="fileInput" accept=".txt" onchange="loadTextFile()" />
+        <button class="btn-gold" onclick="analyzeText()">&#9889; Analyze Text</button>
+        <button class="btn-outline" onclick="clearAnalyzer()">&#10006; Clear</button>
+      </div>
+      <div id="rawTextBox" class="raw-text-box hidden">
+        <h4>&#128196; File Contents Preview:</h4>
+        <pre id="rawTextContent"></pre>
+      </div>
+      <div id="analyzerResults" class="analyzer-results hidden">
+        <div class="result-grid">
+          <div class="result-box"><span id="wordCount" class="result-num">0</span><span class="result-lbl">Total Words</span></div>
+          <div class="result-box"><span id="sentenceCount" class="result-num">0</span><span class="result-lbl">Sentences</span></div>
+          <div class="result-box"><span id="uniqueCount" class="result-num">0</span><span class="result-lbl">Unique Words</span></div>
+          <div class="result-box"><span id="charCount" class="result-num">0</span><span class="result-lbl">Characters</span></div>
+        </div>
+        <h4 class="freq-title">&#128285; Top 10 Most Frequent Words:</h4>
+        <div id="wordFreqChart" class="word-freq-chart"></div>
+        <h4 class="freq-title">&#128269; Keyword Search with Regex:</h4>
+        <div class="regex-row">
+          <input type="text" id="regexInput" placeholder="Type a keyword to search..." />
+          <button class="btn-gold" onclick="searchKeyword()">Search</button>
+        </div>
+        <div id="regexResult" class="regex-result"></div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 6: SHOUTOUT BOARD ===== -->
+    <section class="section-card" id="shoutout-section">
+      <h2 class="section-title">&#128226; Eagle Shoutout Board</h2>
+      <p class="section-desc">Give a shoutout to a fellow Husson Eagle! Posts appear live on the board below.</p>
+      <div class="shoutout-form">
+        <input type="text" id="shoutName" placeholder="Your name..." maxlength="40" />
+        <input type="text" id="shoutMsg" placeholder="Your message to the Husson community..." maxlength="120" />
+        <select id="shoutCategory">
+          <option value="Academic">&#127891; Academic</option>
+          <option value="Athletics">&#x1F985; Athletics</option>
+          <option value="Community">&#129309; Community</option>
+          <option value="Technology">&#128187; Technology</option>
+          <option value="Health">&#127973; Health</option>
+        </select>
+        <button class="btn-gold" onclick="postShoutout()">&#128226; Post Shoutout</button>
+      </div>
+      <div id="shoutError" class="shout-error hidden"></div>
+      <div id="shoutBoard" class="shout-board"></div>
+    </section>
+
+    <!-- ===== SECTION 7: CAMPUS GALLERY ===== -->
+    <section class="section-card" id="gallery-section">
+      <h2 class="section-title">&#127979; Campus Gallery</h2>
+      <p class="section-desc">Iconic locations across Husson's beautiful 200-acre campus in Bangor, Maine.</p>
+      <div class="gallery-filter" id="galleryFilter">
+        <button class="filter-btn active" data-cat="all" onclick="filterGallery('all', this)">All</button>
+        <button class="filter-btn" data-cat="gracie" onclick="filterGallery('gracie', this)">The Gracie</button>
+        <button class="filter-btn" data-cat="gym" onclick="filterGallery('gym', this)">Gym</button>
+        <button class="filter-btn" data-cat="library" onclick="filterGallery('library', this)">Library</button>
+        <button class="filter-btn" data-cat="alfond" onclick="filterGallery('alfond', this)">Alfond Hall</button>
+        <button class="filter-btn" data-cat="walkway" onclick="filterGallery('walkway', this)">Campus</button>
+        <button class="filter-btn" data-cat="graduation" onclick="filterGallery('graduation', this)">Graduation</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ===== SECTION 8: PROJECT TEAM PROFILES ===== -->
+    <section class="section-card" id="profiles-section">
+      <h2 class="section-title">&#128101; Project Team</h2>
+      <p class="section-desc">Meet the supervisor and student developer behind Husson Hub.</p>
+      <div class="profiles-grid">
+
+        <!-- PROFESSOR CARD -->
+        <div class="profile-card">
+          <div class="profile-img-wrap">
+            <img src="images/professor.png" alt="Tharun Thiyagarajan" class="profile-img" />
+            <div class="profile-badge supervisor">Supervisor</div>
+          </div>
+          <div class="profile-info">
+            <div class="profile-role">&#128216; Project Supervisor</div>
+            <h3 class="profile-name">Tharun Thiyagarajan</h3>
+            <p class="profile-title">Lecturer &amp; XR Technology Director &middot; Husson University</p>
+            <p class="profile-bio">
+              23+ years in immersive technology &amp; IT education. 500+ completed projects
+              including 100+ in AR/VR/MR for clients like NASA, Boeing, and General Motors.
+              Teaching at Husson's iEX Center, pursuing EdD in Health Care Professions Education.
+            </p>
+            <button class="btn-gold cv-btn" onclick="toggleCV('profCV')">&#128196; View Full CV</button>
+            <div id="profCV" class="cv-panel hidden">
+              <h4>Tharun Thiyagarajan &mdash; Full Profile</h4>
+              <p>Tharun's career spans over two decades (23+ years) of experience in the immersive technology sector and the broader IT industry. He has completed three years at Husson University teaching and supporting student growth through hands-on, applied learning.</p>
+              <p><strong>Academic Background:</strong> Diploma in Computer Technology &middot; Advanced Diploma in Multimedia &middot; Bachelor's in Computer Applications &middot; MBA &middot; MS in Criminal Justice Administration (Husson University, Fall 2025) &middot; Graduate Certificate in Health Care Management (Husson University, Spring 2025) &middot; Currently pursuing EdD in Health Care Professions Education</p>
+              <p><strong>Expertise:</strong> Extended Reality (XR) &middot; Metaverse &middot; iOS &amp; Android Development &middot; AR/VR/MR &middot; Creative Technology Direction &middot; Program Management</p>
+              <p><strong>Notable Clients:</strong> NASA &middot; Lufthansa &middot; SNAP &middot; Boeing &middot; Pearson &middot; McGraw Hill &middot; Novartis &middot; General Motors &middot; Abbott &middot; Lincoln School of Policing &middot; Danfoss &middot; INEOS &middot; Mahindra &middot; Ashok Leyland</p>
+              <p><strong>Projects:</strong> 500+ completed projects including virtual frog dissections, jet engine simulations, interactive museum experiences, educational children's books, and space exploration projects.</p>
+              <p><strong>At Husson iEX Center:</strong> XR Direction, Development, Technology &amp; Training. Committed to experiential learning — hands-on experiences that promote deep understanding, critical thinking, and lifelong learning.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDENT CARD -->
+        <div class="profile-card">
+          <div class="profile-img-wrap">
+            <img src="images/student.jpeg" alt="Valentin Kwizera" class="profile-img" />
+            <div class="profile-badge student">Developer</div>
+          </div>
+          <div class="profile-info">
+            <div class="profile-role">&#128187; Student Developer</div>
+            <h3 class="profile-name">Valentin Kwizera</h3>
+            <p class="profile-title">BS Software Development &middot; Husson University, Bangor, Maine</p>
+            <p class="profile-bio">
+              Motivated Software Development student with a background in international
+              trade and logistics. Founded and operated an import business across Rwanda,
+              China, UAE, and Turkey before pursuing software development &mdash; driven by
+              a vision to build technology that modernizes global trade operations.
+            </p>
+            <button class="btn-gold cv-btn" onclick="toggleCV('studentCV')">&#128196; View Full CV</button>
+            <div id="studentCV" class="cv-panel hidden">
+              <h4>Valentin Kwizera &mdash; Full Profile</h4>
+              <p><strong>Location:</strong> Bangor, Maine &middot; Husson University</p>
+              <p><strong>Education:</strong><br/>
+                Bachelor of Science &ndash; Software Development, Husson University (Currently Enrolled)<br/>
+                High School Diploma, Rwanda, 2017
+              </p>
+              <p><strong>Professional Experience:</strong><br/>
+                Import Business Owner &amp; Logistics Coordinator &mdash; Self-Employed | Rwanda | 2017&ndash;2021<br/>
+                &bull; Managed importation of goods from China, UAE, and Turkey into Rwanda<br/>
+                &bull; Coordinated international shipping, logistics, and supplier relationships across multiple countries<br/>
+                &bull; Identified operational inefficiencies in traditional trade practices<br/>
+                &bull; Developed strong skills in negotiation, cross-cultural communication, and supply chain management
+              </p>
+              <p><strong>Skills:</strong> International trade &amp; logistics &middot; Supplier and vendor management &middot; JavaScript (in progress) &middot; Web development fundamentals &middot; Problem-solving &amp; entrepreneurial thinking &middot; Cross-cultural communication</p>
+              <p><strong>Projects:</strong> Currently developing software solutions aimed at improving efficiency in international trade and logistics operations (Husson University &ndash; IT Coursework)</p>
+              <p><strong>Languages:</strong> English &middot; French &middot; Kinyarwanda</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong>HUSSON HUB</strong>
+        <p>Built by a Husson Eagle for Husson Eagles. IT 336 Final Capstone Project.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Quick Links</strong>
+        <a href="https://www.husson.edu" target="_blank">Husson.edu</a>
+        <a href="https://www.youtube.com/@HussonUniversityOfficial" target="_blank">YouTube Channel</a>
+      </div>
+      <div class="footer-col">
+        <strong>Contact</strong>
+        <p>One College Circle<br/>Bangor, Maine 04401</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footerYear"></span> &copy; Husson University &middot; Developed by Valentin Kwizera &middot; Supervised by Tharun Thiyagarajan &middot; IT 336
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
